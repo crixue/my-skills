@@ -52,6 +52,15 @@ This skill builds on *The Pragmatic Programmer* with two extensions:
   slice horizontally, you'll reach for over-mocked unit tests. If you slice
   vertically, integration tests become natural. Keep them aligned.
 
+### Legacy Service Knowledgebase Builder
+*Engineering / knowledgebase*
+
+Systematically build a deliverable Chinese knowledge base for legacy codebases.
+Uses multi-phase parallel investigation, cross-module integration, and tiered
+quality control to cover monoliths, microservices, batch jobs, ETL pipelines,
+script piles, and custom frameworks — helping newcomers safely understand and
+modify aging systems.
+
 ## Philosophy
 
 These skills follow a few principles:
