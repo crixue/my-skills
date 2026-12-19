@@ -1,0 +1,70 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+*.sln.docstates
+.fleet/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.cache/
+.temp/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+.local/
+*.local
+
+# Node.js
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Java
+target/
+.gradle/
+build/
+*.class
+*.jar
+*.war
+
+# .NET
+bin/
+obj/
+packages/
+TestResults/
+*.nupkg
+
+# Go
+vendor/
+
+# Rust
+/target/
