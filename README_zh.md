@@ -52,6 +52,26 @@ Agent **不是替你做**，而是**协助你**——
 
 为老旧代码仓库系统化构建可交付的中文知识库。多阶段并行调查、跨模块整合、分层质量控制，覆盖单体、微服务、批处理、ETL、脚本堆、无框架/自研框架等多种形态。让接手者安全地理解并修改 legacy 系统。
 
+### Spec-Driven Delivery
+*工程 / 交付编排*
+
+用 OpenSpec 组织一次完整交付：Plan（安装、探测、澄清、规格、验收设计、任务与编排）由人和主 Agent 串行完成；Develop 由 developer 与 evaluator 两个子 Agent 串行循环；Deliver 由主 Agent 交付并复盘。SKILL.md 开头的能力地图说明每个阶段调用哪个技能。适用于新系统、存量功能、故障修复、重构迁移和限时 AI Coding。
+
+### Requirement Clarification
+*工程 / 需求*
+
+开工前按九个维度扫描隐含要求，只输出后果最严重的前五项：明确要求、合理假设、待确认歧义、反例和必须保持的行为，每项写明可观察结果，由用户裁决。
+
+### Verification Gates
+*工程 / 验证*
+
+为陌生项目快速建立验证能力：探测启动与观察方式、复现故障、用黑盒契约 / 先红后绿 / 业务不变量 / 验证器自检设计验收，生成 fast / full 两档门禁（Node 运行器，Python 备用）。
+
+### Delivery Retrospective
+*工程 / 复盘*
+
+把交付或排障结果整理成有证据的复盘与答辩材料：证据链、决策取舍、架构缺陷、重新设计、90 秒陈述和追问清单。
+
 ---
 
 ## 设计哲学
@@ -70,6 +90,20 @@ Agent **不是替你做**，而是**协助你**——
 ---
 
 ## 使用方式
+
+### 一次安装到项目（推荐）
+
+克隆一次，安装全部技能、developer / evaluator 两个 Agent、AGENTS.md 编排段、OpenSpec 与 coding-delivery schema：
+
+```sh
+git clone --depth 1 https://github.com/crixue/my-skills.git <缓存目录>/my-skills
+node <缓存目录>/my-skills/install.mjs --platform codex --target <项目根>
+# 没有 Node：python <缓存目录>/my-skills/install.py --platform codex --target <项目根>
+```
+
+`--platform` 可选 `codex`、`claude`、`opencode`，可逗号分隔或 `all`。脚本可重复运行，不会覆盖 AGENTS.md 中已填写的项目段。OpenSpec CLI 缺失时会手工建立目录并提示安装命令。
+
+### 只用单个技能
 
 克隆到 OpenCode 的 skills 目录：
 

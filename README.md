@@ -61,6 +61,39 @@ quality control to cover monoliths, microservices, batch jobs, ETL pipelines,
 script piles, and custom frameworks — helping newcomers safely understand and
 modify aging systems.
 
+### Spec-Driven Delivery
+*Engineering / delivery orchestration*
+
+Runs a full delivery on OpenSpec. Plan (setup, probing, clarification, specs,
+acceptance design, tasks) is done serially by the human and the main agent;
+Develop loops serially between a `developer` and an `evaluator` subagent;
+Deliver is handled by the main agent with a retrospective. A capability map at
+the top of SKILL.md shows which skill each phase calls.
+
+### Requirement Clarification
+*Engineering / requirements*
+
+Scans nine dimensions for hidden requirements before coding and reports only
+the five most consequential items, each with an observable outcome, for the
+user to decide.
+
+### Verification Gates
+*Engineering / verification*
+
+Builds verification for an unfamiliar project fast: probe how to launch and
+observe it, reproduce bugs, design acceptance with black-box contracts,
+red-to-green, business invariants and verifier self-checks, and run fast/full
+gates (Node runner, Python fallback).
+
+### Delivery Retrospective
+*Engineering / retrospective*
+
+Turns a delivery or incident fix into evidence-backed retrospective and defense
+material: evidence chain, trade-offs, design flaws, redesign, a 90-second pitch
+and likely follow-up questions.
+
+> The four skills above are written in Chinese.
+
 ## Philosophy
 
 These skills follow a few principles:
@@ -78,6 +111,22 @@ These skills follow a few principles:
 ---
 
 ## Usage
+
+### Install everything into a project (recommended)
+
+One clone installs all skills, the `developer`/`evaluator` agents, the
+AGENTS.md orchestration section, and OpenSpec with the `coding-delivery` schema:
+
+```sh
+git clone --depth 1 https://github.com/crixue/my-skills.git <cache>/my-skills
+node <cache>/my-skills/install.mjs --platform codex --target <project-root>
+# without Node: python <cache>/my-skills/install.py --platform codex --target <project-root>
+```
+
+`--platform` accepts `codex`, `claude`, `opencode`, a comma-separated list, or
+`all`. Re-running is safe and keeps the filled-in project section of AGENTS.md.
+
+### Use individual skills
 
 Clone into your OpenCode skills directory:
 
