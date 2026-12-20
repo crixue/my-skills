@@ -1,147 +1,124 @@
 # my-skills
 
-A personally curated collection of Harness agent skills for software engineering.
-Not "how to do X" — each skill encodes a way of *thinking* about X.
+一个个人精选的Harness agent skills 集合，面向软件工程。  
+每个 skill 不是教你"怎么做一个动作"——它编码的是"怎么思考这件事。"
 
 ---
 
-## Why This Exists
+## 为什么有这个仓库
 
-AI coding agents are powerful but directionless without good guidance.  
-Most "skills" out there are surface-level recipes — do this, then that.
+AI 编程 agent 能力很强，但没有好的引导，它就是无头苍蝇。  
+市面上大多数"skills"都是表层配方——先做这个，再做那个。
 
-These are different.
+这里的不同。
 
-Each skill here captures a mental model refined through practice, giving  
-the agent a stance to operate from, constraints to respect, and judgment  
-to exercise — not just steps to mimic.
+这里的每一个 skill，都封装了一个在实践中打磨过的心智模型，  
+让 agent 以此为立场去工作、以约束去决策、以判断力去行动——  
+而不是机械地模仿步骤。
 
 ---
 
 ## Skills
 
 ### Problem-Solving
-*Methodology / thinking*
+*方法论 / 思维*
 
-A structured 5-step collaborative problem-solving framework:
-**Define → Explore → Plan → Execute → Review.**
+一个专注于Agent协同时代解决问题的策略与方法的框架，包括以下五个步骤：  
+**弄清问题 → 探索思考 → 拟定计划 → 实现计划 → 回顾总结。**
 
-Crucially, the agent does **not** solve the problem *for* you; it **assists**
-you — illuminating paths, surfacing constraints, exploring possibilities,
-externalizing tradeoffs — while keeping the most important judgment and choices
-in your hands.
+Agent **不是替你做**，而是**协助你**——  
+照亮路径、呈现约束、探索可能性、外化权衡——而把最重要的判断和选择留给你。
 
-The goal: **solve the problem, and make your thinking stronger in the process.**
+衡量成败的标准不是"问题解决了没有"，而是  
+**问题解决了，且你解决问题的思维变强了。**
 
-This skill applies not only to software engineering problems, but to any
-problem that benefits from collaborative thinking.
+这个技能不仅适用于软件工程问题，也适用于任何需要协作解决的问题。
 
 ### Tracer Bullets
-*Engineering / slicing*
+*工程 / 切片*
 
-Software work should be sliced into vertical, end-to-end paths — not into
-horizontal layers. Each "tracer bullet" cuts through every layer it touches,
-validates real connections between parts, and carries a real-path
-integration test.
+软件工作应按垂直的、端到端的路径来切，而不是水平地逐层堆叠。  
+每一颗"曳光弹"都贯穿所有相关层次，验证部件之间的真实连接，  
+并携带一条真实链路的集成测试。
 
-This skill builds on *The Pragmatic Programmer* with two extensions:
+本技能建立在《程序员修炼之道》Tracer Bullets 思想之上，做出两个延伸：
 
-- **Maintenance work also benefits from vertical slicing** — whenever a change
-  touches connections not yet validated by real-path tests.
-- **How you slice and how you test are two sides of the same coin.** If you
-  slice horizontally, you'll reach for over-mocked unit tests. If you slice
-  vertically, integration tests become natural. Keep them aligned.
+- **维护性工作同样适用垂直切片** —— 只要变动触及了尚未在真实链路上验证过的连接。
+- **切片形态与测试形态是同一枚硬币的两面。** 水平切片自然导向过度 mock 的单元测试；  
+  垂直切片则让集成测试成为自然的产物。让二者对齐。
 
 ### Legacy Service Knowledgebase Builder
-*Engineering / knowledgebase*
+*工程 / 知识库*
 
-Systematically build a deliverable Chinese knowledge base for legacy codebases.
-Uses multi-phase parallel investigation, cross-module integration, and tiered
-quality control to cover monoliths, microservices, batch jobs, ETL pipelines,
-script piles, and custom frameworks — helping newcomers safely understand and
-modify aging systems.
+为老旧代码仓库系统化构建可交付的中文知识库。多阶段并行调查、跨模块整合、分层质量控制，覆盖单体、微服务、批处理、ETL、脚本堆、无框架/自研框架等多种形态。让接手者安全地理解并修改 legacy 系统。
 
 ### Spec-Driven Delivery
-*Engineering / delivery orchestration*
+*工程 / 交付编排*
 
-Runs a full delivery on OpenSpec. Plan (setup, probing, clarification, specs,
-acceptance design, tasks) is done serially by the human and the main agent;
-Develop loops serially between a `developer` and an `evaluator` subagent;
-Deliver is handled by the main agent with a retrospective. A capability map at
-the top of SKILL.md shows which skill each phase calls.
+用 OpenSpec 组织一次完整交付：Plan（安装、探测、澄清、规格、验收设计、任务与编排）由人和主 Agent 串行完成；Develop 由 developer 与 evaluator 两个子 Agent 串行循环；Deliver 由主 Agent 交付并复盘。SKILL.md 开头的能力地图说明每个阶段调用哪个技能。适用于新系统、存量功能、故障修复、重构迁移和限时 AI Coding。
 
 ### Requirement Clarification
-*Engineering / requirements*
+*工程 / 需求*
 
-Scans nine dimensions for hidden requirements before coding and reports only
-the five most consequential items, each with an observable outcome, for the
-user to decide.
+开工前按九个维度扫描隐含要求，只输出后果最严重的前五项：明确要求、合理假设、待确认歧义、反例和必须保持的行为，每项写明可观察结果，由用户裁决。
 
 ### Verification Gates
-*Engineering / verification*
+*工程 / 验证*
 
-Builds verification for an unfamiliar project fast: probe how to launch and
-observe it, reproduce bugs, design acceptance with black-box contracts,
-red-to-green, business invariants and verifier self-checks, and run fast/full
-gates (Node runner, Python fallback).
+为陌生项目快速建立验证能力：探测启动与观察方式、复现故障、用黑盒契约 / 先红后绿 / 业务不变量 / 验证器自检设计验收，生成 fast / full 两档门禁（Node 运行器，Python 备用）。
 
 ### Delivery Retrospective
-*Engineering / retrospective*
+*工程 / 复盘*
 
-Turns a delivery or incident fix into evidence-backed retrospective and defense
-material: evidence chain, trade-offs, design flaws, redesign, a 90-second pitch
-and likely follow-up questions.
-
-> The four skills above are written in Chinese.
-
-## Philosophy
-
-These skills follow a few principles:
-
-- **Be a compass, not a script.** A good skill gives the agent a stance,  
-  constraints, and decision criteria — not step-by-step instructions.
-
-- **Raise the floor, not the ceiling.** Catch common failure modes (horizontal  
-  slicing, mock-heavy testing, premature solution-giving) and redirect toward  
-  better defaults.
-
-- **Earn its activation.** The skill's description doubles as a triggering rule  
-  — it should fire when you genuinely need it, and stay silent otherwise.
+把交付或排障结果整理成有证据的复盘与答辩材料：证据链、决策取舍、架构缺陷、重新设计、90 秒陈述和追问清单。
 
 ---
 
-## Usage
+## 设计哲学
 
-### Install everything into a project (recommended)
+这些 skills 遵循几个原则：
 
-One clone installs all skills, the `developer`/`evaluator` agents, the
-AGENTS.md orchestration section, and OpenSpec with the `coding-delivery` schema:
+- **是罗盘，不是剧本。** 好 skill 给出立场、约束和决策标准——  
+  而不是步步照搬的操作清单。
+
+- **抬高地板，而不是天花板。** 捕捉常见失败模式（水平切片、  
+  过度 mock、过早给答案），将其引导回更好的默认行为。
+
+- **值得被激活。** Skill 的 description 同时也是触发规则——  
+  只有当你真正需要它时它才入场，否则保持沉默。
+
+---
+
+## 使用方式
+
+### 一次安装到项目（推荐）
+
+克隆一次，安装全部技能、developer / evaluator 两个 Agent、AGENTS.md 编排段、OpenSpec 与 coding-delivery schema：
 
 ```sh
-git clone --depth 1 https://github.com/crixue/my-skills.git <cache>/my-skills
-node <cache>/my-skills/install.mjs --platform codex --target <project-root>
-# without Node: python <cache>/my-skills/install.py --platform codex --target <project-root>
+git clone --depth 1 https://github.com/crixue/my-skills.git <缓存目录>/my-skills
+node <缓存目录>/my-skills/install.mjs --platform codex --target <项目根>
+# 没有 Node：python <缓存目录>/my-skills/install.py --platform codex --target <项目根>
 ```
 
-`--platform` accepts `codex`, `claude`, `opencode`, a comma-separated list, or
-`all`. Re-running is safe and keeps the filled-in project section of AGENTS.md.
+`--platform` 可选 `codex`、`claude`、`opencode`，可逗号分隔或 `all`。脚本可重复运行，不会覆盖 AGENTS.md 中已填写的项目段。OpenSpec CLI 缺失时会手工建立目录并提示安装命令。
 
-### Use individual skills
+### 只用单个技能
 
-Clone into your OpenCode skills directory:
+克隆到 OpenCode 的 skills 目录：
 
 ```sh
 git clone https://github.com/crixue/my-skills.git ~/.config/opencode/skills
 ```
 
-Or point to it via `.opencode.json` in any project.  
-The agent automatically loads skills whose description matches your context.
+或在任意项目中通过 `.opencode.json` 引用。  
+Agent 会自动加载 description 与当前上下文匹配的 skill。
 
 ---
 
-## Author
+## 作者
 
-Personal curation by [@crixue](https://github.com/crixue).  
+个人精选，by [@crixue](https://github.com/crixue)。
 
-These are skills refined through real engineering work. If they help  
-your agent think better, they're doing their job.
+这些 skill 来自真实的工程实践。如果它们能让你的 agent   
+思考得更好，那它们就在做自己该做的事。
